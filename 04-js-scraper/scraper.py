@@ -188,6 +188,7 @@ def enrich(page, rows, info):
     the product page, so the product page is treated as the source of truth.
     """
     for n, row in enumerate(rows, 1):
+        row[5] = row[6] = None  # listing values are placeholders: leave blank unless the product page confirms them
         try:
             visit(page, row[7], ".ratings [itemprop=reviewCount]")
             count, stars, description = page.evaluate(DETAIL_JS)
@@ -213,6 +214,10 @@ def export(rows, info):
     groups = {}
     for row in rows:
         products.append(row)
+        for text_cell in products[products.max_row]:
+            # Scraped text must stay text: a value starting with "=" would otherwise become a live formula.
+            if isinstance(text_cell.value, str) and text_cell.value.startswith("="):
+                text_cell.data_type = "s"
         cell = products.cell(products.max_row, 8)
         cell.hyperlink = cell.value
         cell.style = "Hyperlink"

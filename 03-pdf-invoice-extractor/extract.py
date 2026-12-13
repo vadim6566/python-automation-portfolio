@@ -16,6 +16,7 @@ import csv
 import json
 import logging
 import re
+import sys
 import time
 from collections import defaultdict
 from dataclasses import asdict, dataclass, field
@@ -90,18 +91,20 @@ class Invoice:
 # ---------- parsing helpers ----------
 
 def parse_amount(text: str | None) -> Decimal | None:
-    """'$1,234.50', '1 234,50 €', '£55.00', '68,00' -> Decimal."""
+    """'$1,234.50', '1 234,50 €', '£55.00', '68,00', '(125.00)' -> Decimal."""
     if not text:
         return None
+    negative = bool(re.fullmatch(r"\s*\(.*\d.*\)\s*", text))  # accounting style: (125.00) means -125.00
     s = re.sub(r"[^\d,.\-]", "", text.replace("–", "-"))
     if not re.search(r"\d", s):
         return None
     if "," in s and "." in s:
         dec = "," if s.rfind(",") > s.rfind(".") else "."
     elif "," in s:
-        dec = "," if re.search(r",\d{1,2}$", s) else None
+        dec = "," if re.search(r",\d{1,2}$", s) or re.fullmatch(r"-?0,\d+", s) else None
     elif "." in s:
-        dec = "." if re.search(r"\.\d{1,2}$", s) else None
+        # '0.125' is a unit price, not 125: a thousands group never follows a lone zero
+        dec = "." if re.search(r"\.\d{1,2}$", s) or re.fullmatch(r"-?0\.\d+", s) else None
     else:
         dec = None
     if dec == ",":
@@ -111,9 +114,10 @@ def parse_amount(text: str | None) -> Decimal | None:
         if dec is None:
             s = s.replace(".", "")
     try:
-        return Decimal(s)
+        value = Decimal(s)
     except InvalidOperation:
         return None
+    return -abs(value) if negative else value
 
 
 def parse_qty(text: str) -> Decimal | None:
@@ -298,7 +302,7 @@ def extract_invoice(path: Path) -> Invoice:
 def validate(invoices: list[Invoice]) -> None:
     for inv in invoices:
         for name in ("invoice_no", "invoice_date", "total"):
-            if not getattr(inv, name):
+            if getattr(inv, name) in (None, ""):  # a zero total is a value, not a missing field
                 inv.issues.append(("MISSING_FIELD", f"{name} not found"))
         if not inv.lines:
             inv.issues.append(("MISSING_FIELD", "no line items found"))
@@ -308,10 +312,15 @@ def validate(invoices: list[Invoice]) -> None:
                 if abs(expected - item.amount) > TOLERANCE:
                     inv.issues.append(("LINE_MATH", f"line {n}: {item.qty} x {item.unit_price} = {expected}, "
                                                     f"invoice shows {item.amount}"))
+        lines_sum = sum((i.amount for i in inv.lines if i.amount is not None), Decimal(0))
         if inv.lines and inv.subtotal is not None:
-            lines_sum = sum((i.amount for i in inv.lines if i.amount is not None), Decimal(0))
             if abs(lines_sum - inv.subtotal) > TOLERANCE:
                 inv.issues.append(("LINES_VS_SUBTOTAL", f"lines add up to {lines_sum}, subtotal is {inv.subtotal}"))
+        elif inv.lines and inv.total is not None:
+            # No subtotal printed: check the lines (plus tax, if any) against the total instead.
+            expected = lines_sum + (inv.tax or Decimal(0))
+            if abs(expected - inv.total) > TOLERANCE:
+                inv.issues.append(("LINES_VS_TOTAL", f"lines + tax = {expected}, invoice shows {inv.total}"))
         if None not in (inv.subtotal, inv.tax, inv.total) and abs(inv.subtotal + inv.tax - inv.total) > TOLERANCE:
             inv.issues.append(("TOTAL_MISMATCH", f"subtotal + tax = {inv.subtotal + inv.tax}, "
                                                  f"invoice shows {inv.total}"))
@@ -344,6 +353,10 @@ def _sheet(wb: Workbook, title: str, headers: list[str], rows: list[list], width
         cell.alignment = Alignment(vertical="center")
     for row in rows:
         ws.append(row)
+        for cell in ws[ws.max_row]:
+            # Text read from a PDF must stay text: "=..." would otherwise become a live formula.
+            if isinstance(cell.value, str) and cell.value.startswith("="):
+                cell.data_type = "s"
     for i, w in enumerate(widths, start=1):
         ws.column_dimensions[get_column_letter(i)].width = w
     ws.freeze_panes = "A2"
@@ -384,17 +397,21 @@ def write_outputs(invoices: list[Invoice], failed: list[tuple[str, str]], out: P
     check_rows += [[name, "", "", "READ_ERROR", err] for name, err in failed]
     _sheet(wb, "Checks", ["File", "Vendor", "Invoice No", "Check", "Details"], check_rows, [18, 28, 15, 22, 70])
 
-    summary: dict[tuple[str, str], list] = defaultdict(lambda: [0, Decimal(0), 0])
+    # Totals of invoices that passed every check are kept apart from the ones still waiting for a human look.
+    summary: dict[tuple[str, str], list] = defaultdict(lambda: [0, Decimal(0), 0, Decimal(0)])
     for i in invoices:
         s = summary[(i.vendor, i.currency)]
         s[0] += 1
-        s[1] += i.total or Decimal(0)
-        s[2] += i.status == "CHECK"
-    sum_rows = [[v, c, n, float(t), chk] for (v, c), (n, t, chk) in sorted(summary.items())]
-    ws = _sheet(wb, "Summary", ["Vendor", "Currency", "Invoices", "Total amount", "Need checking"],
-                sum_rows, [30, 10, 10, 15, 14])
+        if i.status == "CHECK":
+            s[2] += 1
+            s[3] += i.total or Decimal(0)
+        else:
+            s[1] += i.total or Decimal(0)
+    sum_rows = [[v, c, n, float(ok), chk, float(pending)] for (v, c), (n, ok, chk, pending) in sorted(summary.items())]
+    ws = _sheet(wb, "Summary", ["Vendor", "Currency", "Invoices", "Total, checked OK", "Need checking",
+                                "Total, needs checking"], sum_rows, [30, 10, 10, 18, 14, 22])
     for row in ws.iter_rows(min_row=2):
-        row[3].number_format = MONEY
+        row[3].number_format = row[5].number_format = MONEY
 
     info = [["Processed at", datetime.now().strftime("%Y-%m-%d %H:%M")], ["PDF files read", len(invoices)],
             ["Files that failed to open", len(failed)], ["Invoices needing a check", sum(i.status == "CHECK" for i in invoices)],
@@ -440,6 +457,8 @@ def main() -> None:
     started = time.perf_counter()
     invoices, failed = [], []
     files = sorted(args.input.glob("*.pdf"))
+    if not files:  # a wrong --input path must not overwrite the previous results with an empty file
+        sys.exit(f"No PDF files found in {args.input.resolve()}; previous results left untouched.")
     for path in files:
         try:
             inv = extract_invoice(path)
@@ -449,6 +468,8 @@ def main() -> None:
         except Exception as exc:  # a broken PDF must not stop the whole batch
             failed.append((path.name, str(exc)))
             log.error("%s: %s", path.name, exc)
+    if not invoices:
+        sys.exit(f"None of the {len(files)} PDF files could be read; previous results left untouched.")
     validate(invoices)
     xlsx = write_outputs(invoices, failed, args.output, time.perf_counter() - started)
     checks = sum(i.status == "CHECK" for i in invoices)

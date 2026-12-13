@@ -8,12 +8,12 @@ Built for accounts-payable and bookkeeping work where invoices arrive in many la
 - **Header fields:** vendor, invoice number, invoice date, due date, client, currency, subtotal, tax, total.
 - **Line items:** description, quantity, unit price, amount. Reads tables **with grid lines** and **plain text tables without lines**.
 - **Different formats:**
-  - US `$1,234.50`, UK `£1,234.50` and European `1 234,50 €` numbers;
+  - US `$1,234.50`, UK `£1,234.50` and European `1 234,50 €` numbers, accounting negatives `(125.00)` and unit prices like `0.125`;
   - `09/16/2026`, `2026-10-23` and `12 October 2026` dates;
   - different labels for the same field (`Invoice No.`, `Invoice #`, `Inv. Ref`, `Total`, `Total due`, `Amount Due`, …).
 - **Checks on every invoice:**
   - quantity × unit price = line amount;
-  - line amounts add up to the subtotal;
+  - line amounts add up to the subtotal (or, when no subtotal is printed, lines + tax = total);
   - subtotal + tax = total;
   - duplicate invoice numbers per vendor;
   - missing key fields.
@@ -21,11 +21,11 @@ Built for accounts-payable and bookkeeping work where invoices arrive in many la
   - **Invoices:** one row per invoice, with an OK / CHECK status and the reason;
   - **Line items**;
   - **Checks:** every problem found, in plain words;
-  - **Summary:** totals per vendor and currency;
+  - **Summary:** totals per vendor and currency, with checked-OK amounts kept apart from amounts that still need a look;
   - **Run info.**
 
   It also writes `invoices.csv`, `line_items.csv` and `invoices.json`.
-- **One broken file does not stop the batch.** Files that fail to open are listed in the Checks sheet.
+- **One broken file does not stop the batch.** Files that fail to open are listed in the Checks sheet. If the input folder has no readable PDFs at all, the previous results are left untouched and the script exits with an error.
 
 ## Result on the demo set
 

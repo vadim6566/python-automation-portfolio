@@ -6,7 +6,7 @@ Collects a product catalog from a shop that loads products as you click page but
 
 1. Finds categories and subcategories in the shop menu.
 2. Walks numbered pages in AJAX mode or loads more products by scrolling.
-3. Reads the full title, price and product link from each listing card. Then it opens every product page for the review count, stars and description. On this shop the AJAX listing shows placeholder ratings (always 5 stars), so the product page is the source of truth. Keeps one row per URL.
+3. Reads the full title, price and product link from each listing card. Then it opens every product page for the review count, stars and description. On this shop the AJAX listing shows placeholder ratings (always 5 stars), so the product page is the source of truth: if a product page fails, its reviews and stars stay blank instead of keeping the placeholders. Keeps one row per URL.
 4. Writes `output/products.csv` in UTF-8 with BOM and `output/products.xlsx` with three sheets.
    - **Products** has filters, a frozen header, clickable URLs and numeric prices.
    - **Summary** shows product counts and minimum, average and maximum prices by subcategory.
@@ -48,7 +48,7 @@ python compare_static.py
 python portfolio/make_cover.py
 ```
 
-Add `--headed` to watch the browser. The limit applies to unique products across the whole run. Each scrape replaces the exports, so run the full AJAX demo last. The cover script also refreshes the measured results in this README and the Upwork entry.
+Add `--headed` to watch the browser. The limit applies to unique products across the whole run. Each scrape replaces the exports, so run the full AJAX demo last. The cover script also refreshes the measured results in this README.
 
 ## How it works
 

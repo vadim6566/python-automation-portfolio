@@ -10,17 +10,18 @@ A Telegram bot that collects customer requests through a short step-by-step form
 - `/start` shows a greeting and a "Leave a request" button.
 - Five quick steps: name → service (buttons) → budget (buttons) → contact → task details (`/skip` allowed).
 - The contact step accepts a shared phone number (one tap), the customer's Telegram @username, or a typed email/phone; invalid input is rejected with a hint.
-- A summary with **Send / Start over / Cancel** before anything is saved. Double submissions are blocked.
+- A summary with **Send / Start over / Cancel** before anything is saved. A second request within one minute is held back with a "please wait" note, and the form stays open.
 
 **For the business owner**
 - An instant lead card in Telegram with **In progress / Done / Spam** buttons; the card updates in place.
 - `/leads` shows the last 10 requests, `/stats` shows totals by status and service, `/export` sends all leads as an Excel file.
-- Admin commands appear only in the admins' command menu, and the bot ignores them from everyone else.
+- Admin commands appear only in the admins' command menu. They answer only an admin in a private chat, so customer data never lands in a group.
+- Customer text is written to Excel as plain text, so input like `=HYPERLINK(...)` can't turn into a live formula.
 
 **Under the hood**
 - `python-telegram-bot` v22 (async) with a `ConversationHandler` state machine.
 - SQLite storage (`data/leads.db`), so leads survive restarts.
-- Optional Google Sheets mirror (`gspread` + service account): every lead is appended to a sheet and its status is kept in sync. *Not yet tested against a live sheet.*
+- Optional Google Sheets mirror (`gspread` + service account): every lead is appended to a sheet and its status is kept in sync. The bot writes only into an empty sheet; if the first tab already holds other data, it leaves the sheet untouched and keeps working without the mirror. *Not yet tested against a live sheet.*
 - The bot token never appears in logs (the `httpx` request log is muted).
 
 ## Setup

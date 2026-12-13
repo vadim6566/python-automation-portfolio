@@ -16,6 +16,7 @@ import argparse
 import csv
 import logging
 import re
+import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass, fields
@@ -44,8 +45,8 @@ class Product:
     title: str
     category: str
     price_gbp: float
-    rating: int
-    in_stock: int
+    rating: int | None  # None = the page showed no rating we recognise (kept blank, never counted as 0)
+    in_stock: int | None  # None = "In stock" without a number
     upc: str
     url: str
     image_url: str
@@ -89,7 +90,10 @@ def collect_product_urls(session: requests.Session, max_pages: int | None, delay
     while page_url and (max_pages is None or page < max_pages):
         soup = fetch(session, page_url, delay)
         page += 1
-        for link in soup.select("article.product_pod h3 a"):
+        links = soup.select("article.product_pod h3 a")
+        if not links:  # an empty listing page usually means the site layout changed
+            raise RuntimeError(f"No products on listing page {page_url}; check the CSS selectors")
+        for link in links:
             urls.append(urljoin(page_url, link["href"]))
         nxt = soup.select_one("li.next a")
         page_url = urljoin(page_url, nxt["href"]) if nxt else None
@@ -107,11 +111,16 @@ def parse_product(session: requests.Session, url: str, delay: float) -> Product:
     price = float(re.sub(r"[^\d.]", "", main.select_one("p.price_color").get_text()))
 
     rating_classes = main.select_one("p.star-rating")["class"]
-    rating = next((RATING_WORDS[c] for c in rating_classes if c in RATING_WORDS), 0)
+    rating = next((RATING_WORDS[c] for c in rating_classes if c in RATING_WORDS), None)
 
     stock_text = main.select_one("p.availability").get_text(" ", strip=True)
     match = re.search(r"(\d+)\s+available", stock_text)
-    in_stock = int(match.group(1)) if match else 0
+    if match:
+        in_stock = int(match.group(1))
+    elif re.search(r"out of stock|unavailable", stock_text, re.I):
+        in_stock = 0
+    else:
+        in_stock = None
 
     info = {
         th.get_text(strip=True): td.get_text(strip=True)
@@ -193,6 +202,10 @@ def write_excel(products: list[Product], path: Path, started: datetime, seconds:
     style_header(ws, [c[1] for c in COLUMNS], [c[2] for c in COLUMNS])
     for p in products:
         ws.append([getattr(p, c[0]) for c in COLUMNS])
+        for cell in ws[ws.max_row]:
+            # Scraped text must stay text: a value starting with "=" would otherwise become a live formula.
+            if isinstance(cell.value, str) and cell.value.startswith("="):
+                cell.data_type = "s"
     for col, (name, _, _, fmt) in enumerate(COLUMNS, 1):
         for row in range(2, ws.max_row + 1):
             cell = ws.cell(row=row, column=col)
@@ -213,12 +226,18 @@ def write_excel(products: list[Product], path: Path, started: datetime, seconds:
     by_cat: dict[str, list[Product]] = {}
     for p in products:
         by_cat.setdefault(p.category, []).append(p)
+    def avg_rating(items: list[Product]) -> float | None:
+        known = [i.rating for i in items if i.rating is not None]  # blanks are skipped, not averaged as 0
+        return round(mean(known), 2) if known else None
+
+    def units(items: list[Product]) -> int:
+        return sum(i.in_stock for i in items if i.in_stock is not None)
+
     rows = sorted(by_cat.items(), key=lambda kv: len(kv[1]), reverse=True)
     for cat, items in rows:
         prices = [i.price_gbp for i in items]
         summary.append([
-            cat, len(items), round(mean(prices), 2), min(prices), max(prices),
-            round(mean(i.rating for i in items), 2), sum(i.in_stock for i in items),
+            cat, len(items), round(mean(prices), 2), min(prices), max(prices), avg_rating(items), units(items),
         ])
     total_row = summary.max_row + 1
     summary.append([
@@ -226,8 +245,8 @@ def write_excel(products: list[Product], path: Path, started: datetime, seconds:
         round(mean(p.price_gbp for p in products), 2) if products else 0,
         min((p.price_gbp for p in products), default=0),
         max((p.price_gbp for p in products), default=0),
-        round(mean(p.rating for p in products), 2) if products else 0,
-        sum(p.in_stock for p in products),
+        avg_rating(products),
+        units(products),
     ])
     for cell in summary[total_row]:
         cell.font = Font(bold=True)
@@ -243,6 +262,8 @@ def write_excel(products: list[Product], path: Path, started: datetime, seconds:
         ("Collected at", started.strftime("%Y-%m-%d %H:%M")),
         ("Products collected", len(products)),
         ("Pages that failed", failed),
+        ("Unknown rating", sum(p.rating is None for p in products)),
+        ("Unknown stock count", sum(p.in_stock is None for p in products)),
         ("Run time, seconds", round(seconds, 1)),
     ]:
         meta.append([key, value])
@@ -288,6 +309,8 @@ def main() -> None:
     log.info("Done: %d products, %d failed, %.1f s", len(products), len(failed), seconds)
     log.info("Saved %s", xlsx_path)
     log.info("Saved %s", csv_path)
+    if failed:  # the files are saved, but a partial catalog must not look like a clean run
+        sys.exit(f"{len(failed)} product page(s) failed; see the log and the 'Run info' sheet.")
 
 
 if __name__ == "__main__":

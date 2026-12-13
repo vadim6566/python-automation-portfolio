@@ -32,7 +32,7 @@ def load_data():
 
 
 def build_html(products, summary, info) -> str:
-    sample = sorted(products, key=lambda r: (-r[3], -r[2]))[:12]  # best rated, then priciest
+    sample = sorted((r for r in products if r[3] is not None), key=lambda r: (-r[3], -r[2]))[:12]  # best rated, then priciest
     top = summary[:12]
     max_count = max(r[1] for r in top)
 

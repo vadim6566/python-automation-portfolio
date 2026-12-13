@@ -65,7 +65,7 @@ class LeadStore:
 
     def add(self, user_id: int, username: str, name: str, service: str, budget: str,
             contact: str, details: str) -> Lead:
-        created = datetime.now().strftime("%Y-%m-%d %H:%M")
+        created = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         cur = self.db.execute(
             "INSERT INTO leads (created_at, user_id, username, name, service, budget, contact, details) "
             "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
@@ -92,7 +92,8 @@ class LeadStore:
         row = self.db.execute(
             "SELECT created_at FROM leads WHERE user_id = ? ORDER BY id DESC LIMIT 1", (user_id,)
         ).fetchone()
-        return datetime.strptime(row["created_at"], "%Y-%m-%d %H:%M") if row else None
+        # fromisoformat reads both the current "...HH:MM:SS" and older "...HH:MM" rows
+        return datetime.fromisoformat(row["created_at"]) if row else None
 
     def stats(self) -> dict:
         total = self.db.execute("SELECT COUNT(*) FROM leads").fetchone()[0]
@@ -120,6 +121,10 @@ class LeadStore:
             row = list(astuple(lead))
             row[-1] = STATUSES.get(lead.status, lead.status)
             ws.append(row)
+            for cell in ws[ws.max_row]:
+                # Customer text such as "=HYPERLINK(...)" must stay text, not become a live formula.
+                if isinstance(cell.value, str) and cell.value.startswith("="):
+                    cell.data_type = "s"
         ws.freeze_panes = "A2"
         ws.auto_filter.ref = ws.dimensions
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -138,8 +143,12 @@ class SheetsMirror:
 
         client = gspread.service_account(filename=credentials_path)
         self.ws = client.open_by_key(sheet_id).sheet1
-        if self.ws.row_values(1) != HEADERS:
-            self.ws.update(range_name="A1", values=[HEADERS])
+        header = self.ws.row_values(1)
+        if not header and not self.ws.get_all_values():
+            self.ws.update(range_name="A1", values=[HEADERS])  # an empty sheet: create the header row
+        elif header != HEADERS:
+            # Never write into a sheet that already holds other data; the bot keeps working without the mirror.
+            raise RuntimeError("the first tab of the Google Sheet already has other data; use an empty sheet")
         log.info("Google Sheets mirror connected: %s", self.ws.spreadsheet.title)
 
     @staticmethod

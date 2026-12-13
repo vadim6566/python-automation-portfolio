@@ -16,7 +16,10 @@ Collects a full online product catalog into a clean, analysis-ready spreadsheet.
      - **Run info**: source, time of collection, row count, failed pages, run time.
    - `output/products.csv`, UTF-8 with BOM, so Excel opens it correctly.
 
-Reliability: automatic retries with back-off for 429/5xx responses, request timeouts, a polite delay between requests, and a failed page is logged and skipped instead of stopping the run.
+Reliability: automatic retries with back-off for 429/5xx responses, request timeouts and a polite delay between requests.
+- A failed product page is logged and skipped. The files are still saved, but the script exits with an error code, so a partial catalog never looks like a clean run.
+- A listing page that still fails after retries, or that shows no products (usually a changed layout), stops the run with a clear message.
+- A rating or stock count the scraper doesn't recognise is left blank and counted in **Run info**, never written as 0.
 
 ## Demo result
 

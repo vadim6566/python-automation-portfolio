@@ -64,6 +64,11 @@ EMAIL_RE = re.compile(r"^[\w.+-]+@[\w-]+(\.[\w-]+)+$")
 PHONE_RE = re.compile(r"^\+?[\d\s()-]{7,20}$")
 USERNAME_RE = re.compile(r"^@[A-Za-z][A-Za-z0-9_]{4,31}$")
 
+
+def is_phone(text: str) -> bool:
+    """Phone-like characters only, and 7 to 15 actual digits (separators alone are not a number)."""
+    return bool(PHONE_RE.match(text)) and 7 <= sum(ch.isdigit() for ch in text) <= 15
+
 log = logging.getLogger("leadbot")
 store = LeadStore(HERE / "data" / "leads.db")
 sheets: SheetsMirror | None = None
@@ -77,6 +82,11 @@ def esc(text: str) -> str:
 
 def is_admin(update: Update) -> bool:
     return bool(update.effective_user and update.effective_user.id in ADMIN_IDS)
+
+
+def is_admin_private(update: Update) -> bool:
+    """Admin commands reveal customer data, so they only answer in a private chat with an admin."""
+    return is_admin(update) and bool(update.effective_chat and update.effective_chat.type == "private")
 
 
 def keyboard(options: dict[str, str], prefix: str, per_row: int = 1) -> InlineKeyboardMarkup:
@@ -199,7 +209,7 @@ async def got_contact(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int
         text = msg.text.strip()
         if text.startswith("Use @"):
             text = text[4:]
-        if not (EMAIL_RE.match(text) or PHONE_RE.match(text) or USERNAME_RE.match(text)):
+        if not (EMAIL_RE.match(text) or is_phone(text) or USERNAME_RE.match(text)):
             await msg.reply_text("That doesn't look like an email, phone number or @username. Please try again.")
             return CONTACT
         contact = text
@@ -233,8 +243,8 @@ async def confirm(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     if action == "restart":
         await query.edit_message_reply_markup(None)
         return await begin(update, context)  # begin() answers the callback itself
-    await query.answer()
     if action == "cancel":
+        await query.answer()
         await query.edit_message_text("Request cancelled. Send /start whenever you're ready.")
         context.user_data.clear()
         return ConversationHandler.END
@@ -242,17 +252,23 @@ async def confirm(update: Update, context: ContextTypes.DEFAULT_TYPE) -> int:
     user = update.effective_user
     last = store.last_lead_time(user.id)
     if last and datetime.now() - last < RESUBMIT_COOLDOWN:
-        await query.edit_message_text("We've just received your request — no need to send it twice 🙂")
-        return ConversationHandler.END
+        # The form stays open, so the customer can press "Send" again in a minute.
+        await query.answer("You've just sent a request. Please wait a minute before sending another one.",
+                           show_alert=True)
+        return CONFIRM
+    await query.answer()
 
     data = context.user_data
     lead = store.add(user.id, user.username or "", data["name"], data["service"], data["budget"],
                      data["contact"], data.get("details", ""))
     log.info("Lead #%s saved (%s, %s)", lead.id, lead.service, lead.budget)
-    await query.edit_message_text(
-        summary(data) + f"\n\n<b>✅ Sent! Request #{lead.id}.</b> We'll reply within one business day.",
-        parse_mode=ParseMode.HTML,
-    )
+    try:  # a failed confirmation to the customer must not stop the owner alerts below
+        await query.edit_message_text(
+            summary(data) + f"\n\n<b>✅ Sent! Request #{lead.id}.</b> We'll reply within one business day.",
+            parse_mode=ParseMode.HTML,
+        )
+    except TelegramError as exc:
+        log.warning("Could not confirm lead #%s to the customer: %s", lead.id, exc)
     context.user_data.clear()
 
     for admin_id in ADMIN_IDS:
@@ -302,7 +318,7 @@ async def set_status(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
 
 
 async def leads_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    if not is_admin(update):
+    if not is_admin_private(update):
         return
     leads = store.recent(10)
     if not leads:
@@ -316,7 +332,7 @@ async def leads_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def stats_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    if not is_admin(update):
+    if not is_admin_private(update):
         return
     s = store.stats()
     statuses = "\n".join(f"   {label}: {s['by_status'].get(key, 0)}" for key, label in STATUSES.items())
@@ -329,7 +345,7 @@ async def stats_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 async def export_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    if not is_admin(update):
+    if not is_admin_private(update):
         return
     path = store.export_xlsx(HERE / "data" / f"leads_{datetime.now():%Y-%m-%d}.xlsx")
     with path.open("rb") as f:

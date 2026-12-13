@@ -12,19 +12,32 @@ HERE = Path(__file__).parent
 FIELDS = ["vendor", "invoice_no", "invoice_date", "due_date", "client", "currency", "subtotal", "tax", "total"]
 
 
+def by_file(records: list[dict], source: str, problems: list[str]) -> dict[str, dict]:
+    result: dict[str, dict] = {}
+    for r in records:
+        if r["file"] in result:
+            problems.append(f"{r['file']}: listed twice in {source}")
+        result[r["file"]] = r
+    return result
+
+
 def main() -> int:
-    truth = {t["file"]: t for t in json.loads((HERE / "samples" / "ground_truth.json").read_text(encoding="utf-8"))}
-    got = {g["file"]: g for g in json.loads((HERE / "output" / "invoices.json").read_text(encoding="utf-8"))}
+    problems: list[str] = []
+    truth = by_file(json.loads((HERE / "samples" / "ground_truth.json").read_text(encoding="utf-8")),
+                    "ground_truth.json", problems)
+    got = by_file(json.loads((HERE / "output" / "invoices.json").read_text(encoding="utf-8")),
+                  "invoices.json", problems)
+    problems += [f"{name}: extracted but not in the ground truth" for name in sorted(got.keys() - truth.keys())]
 
     field_ok = field_total = line_ok = line_total = 0
     issues_hit = issues_expected = false_alarms = 0
-    problems = []
     for name, t in sorted(truth.items()):
         g = got.get(name)
-        if g is None:
+        if g is None:  # a missed file counts against every metric, including the planted issues it holds
             problems.append(f"{name}: not extracted")
             field_total += len(FIELDS)
             line_total += len(t["lines"])
+            issues_expected += len(t["expected_issues"])
             continue
         for f in FIELDS:
             field_total += 1
@@ -48,7 +61,7 @@ def main() -> int:
             problems.append(f"{name}: issues expected {sorted(expected)}, got {sorted(found)}")
 
     report = [
-        f"Invoices:        {len(got)}/{len(truth)} extracted",
+        f"Invoices:        {len(got.keys() & truth.keys())}/{len(truth)} extracted",
         f"Header fields:   {field_ok}/{field_total} correct ({field_ok / field_total:.1%})",
         f"Line items:      {line_ok}/{line_total} correct ({line_ok / line_total:.1%})",
         f"Planted issues:  {issues_hit}/{issues_expected} caught, {false_alarms} false alarm(s)",

@@ -143,6 +143,9 @@ Demo on a public scraping test site."""
     if len(title) > 70 or len(description) > 550:
         raise ValueError("Upwork text too long")
     entry = HERE / "upwork-entry.md"
+    if not entry.exists():  # private notes, not in the public repo: the cover and README are already done
+        print(f"Upwork title {len(title)}, description {len(description)} characters (no upwork-entry.md to update)")
+        return
     original = entry.read_text(encoding="utf-8")
     for start, end, value in [("Project title", "Your role", title),
                               ("Project description", "Skills", description)]:
