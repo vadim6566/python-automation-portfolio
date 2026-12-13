@@ -8,7 +8,7 @@ A Telegram bot that collects customer requests through a short step-by-step form
 
 **For customers**
 - `/start` shows a greeting and a "Leave a request" button.
-- Five quick steps: name → service (buttons) → budget (buttons) → contact → task details (`/skip` allowed).
+- Five quick steps: name, service (buttons), budget (buttons), contact, task details (`/skip` allowed).
 - The contact step accepts a shared phone number (one tap), the customer's Telegram @username, or a typed email/phone; invalid input is rejected with a hint.
 - A summary with **Send / Start over / Cancel** before anything is saved. A second request within one minute is held back with a "please wait" note, and the form stays open.
 

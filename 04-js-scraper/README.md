@@ -1,4 +1,4 @@
-# JavaScript-rendered shop → Excel
+# JavaScript shop scraper (Playwright)
 
 Collects a product catalog from a shop that loads products as you click page buttons or scroll.
 
@@ -14,8 +14,7 @@ Collects a product catalog from a shop that loads products as you click page but
 
 ## Demo result
 
-<!-- results -->
-![Cover](portfolio/cover.png)
+![products.xlsx opened in LibreOffice Calc](screenshots/products_sheet.png)
 
 Full AJAX run on Web Scraper’s public practice shop.
 
@@ -30,11 +29,12 @@ Full AJAX run on Web Scraper’s public practice shop.
 | Run time | 145.4 s |
 
 [Comparison by subcategory](output/static_vs_js.txt)
-<!-- /results -->
+
+![A plain HTML request finds 0 products, Playwright finds 147](screenshots/static_vs_playwright.png)
 
 ## Run it
 
-Use Python 3.10+ and Microsoft Edge for the optional portfolio cover. From this directory on Windows, run
+Use Python 3.10+. From this directory on Windows, run
 
 ```powershell
 python -m venv .venv
@@ -45,10 +45,9 @@ python -m playwright install chromium
 python scraper.py --mode scroll --limit 24
 python scraper.py
 python compare_static.py
-python portfolio/make_cover.py
 ```
 
-Add `--headed` to watch the browser. The limit applies to unique products across the whole run. Each scrape replaces the exports, so run the full AJAX demo last. The cover script also refreshes the measured results in this README.
+Add `--headed` to watch the browser. The limit applies to unique products across the whole run. Each scrape replaces the exports, so run the full AJAX demo last.
 
 ## How it works
 

@@ -12,10 +12,8 @@ try {
     if ($LASTEXITCODE) { throw 'Full AJAX run failed' }
     & $python -B compare_static.py
     if ($LASTEXITCODE) { throw 'Static comparison failed' }
-    & $python -B portfolio/make_cover.py
-    if ($LASTEXITCODE) { throw 'Cover generation failed' }
     Get-Content -LiteralPath 'output\static_vs_js.txt' -Encoding UTF8
-    Get-Item -LiteralPath 'output\products.xlsx','output\products.csv','portfolio\cover.png' |
+    Get-Item -LiteralPath 'output\products.xlsx','output\products.csv' |
         Select-Object Name, Length
 } finally {
     Pop-Location

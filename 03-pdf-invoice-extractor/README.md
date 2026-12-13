@@ -1,7 +1,9 @@
-# PDF Invoice Extractor → checked Excel workbook
+# PDF invoice extractor
 
 Reads a folder of PDF invoices from different vendors and turns them into one clean, validated Excel workbook (plus CSV).
 Built for accounts-payable and bookkeeping work where invoices arrive in many layouts and someone retypes them by hand.
+
+![invoices.xlsx opened in LibreOffice Calc](screenshots/invoices_sheet.png)
 
 ## What it does
 
@@ -12,7 +14,7 @@ Built for accounts-payable and bookkeeping work where invoices arrive in many la
   - `09/16/2026`, `2026-10-23` and `12 October 2026` dates;
   - different labels for the same field (`Invoice No.`, `Invoice #`, `Inv. Ref`, `Total`, `Total due`, `Amount Due`, …).
 - **Checks on every invoice:**
-  - quantity × unit price = line amount;
+  - quantity x unit price = line amount;
   - line amounts add up to the subtotal (or, when no subtotal is printed, lines + tax = total);
   - subtotal + tax = total;
   - duplicate invoice numbers per vendor;
@@ -44,9 +46,17 @@ The planted problems are:
 - a line amount that is 0.50 off;
 - a printed total that is 10.00 too high.
 
+The Checks sheet lists them in plain words:
+
+![Checks sheet](screenshots/checks_sheet.png)
+
+One of the sample invoices (the line `1.5 x 45.00` is printed as 68.00 instead of 67.50):
+
+![Sample invoice](screenshots/sample_invoice.png)
+
 `check_accuracy.py` compares the output with `samples/ground_truth.json`, so these numbers can be reproduced.
 
-**Honest scope:** this is a demo set I generated. On a client's real invoices I first run a sample batch, measure accuracy the same way and adjust the rules for each layout before the full run. Scanned (image-only) PDFs need OCR first; that is a separate step.
+**Note:** this is a demo set I generated. On a client's real invoices I first run a sample batch, measure accuracy the same way and adjust the rules for each layout before the full run. Scanned (image-only) PDFs need OCR first; that is a separate step.
 
 ## Run it
 
@@ -77,4 +87,3 @@ To use your own files, run `python extract.py --input path/to/pdfs --output resu
 | `extract.py` | the extractor and Excel/CSV writer |
 | `make_samples.py` | generates the demo invoices and `ground_truth.json` |
 | `check_accuracy.py` | accuracy report against the ground truth |
-| `portfolio/make_cover.py` | builds the portfolio cover image |

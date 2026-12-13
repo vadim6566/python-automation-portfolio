@@ -1,8 +1,8 @@
-# Product Catalog Scraper → Excel
+# Product catalog scraper
 
-Collects a full online product catalog into a clean, analysis-ready spreadsheet.
+Collects a full online product catalog into a clean spreadsheet you can sort and filter.
 
-![Cover](portfolio/cover.png)
+![products.xlsx opened in LibreOffice Calc](screenshots/products_sheet.png)
 
 ## What it does
 
@@ -30,7 +30,15 @@ Target: [books.toscrape.com](https://books.toscrape.com), a public sandbox made 
 | Products collected | 1,000 |
 | Categories | 50 |
 | Failed pages | 0 |
-| Run time | ~62 s (8 parallel workers) |
+| Run time | about a minute (8 parallel workers) |
+
+A full run in the terminal:
+
+![Terminal output of a full run](screenshots/terminal_run.png)
+
+The category summary sheet:
+
+![Summary by category sheet](screenshots/summary_sheet.png)
 
 ## Run it
 
