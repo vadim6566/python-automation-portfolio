@@ -1,0 +1,25 @@
+﻿file,vendor,invoice_no,invoice_date,due_date,client,currency,lines,subtotal,tax,total,status,issues
+baltic_01.pdf,Baltic Cloud Services SIA,BCS-1180,2026-11-25,2026-12-09,Summit Legal LLP,EUR,4,881.5,185.12,1066.62,OK,
+baltic_02.pdf,Baltic Cloud Services SIA,BCS-1181,2026-09-02,2026-09-16,Westbrook Clinics,EUR,2,925.0,194.25,1119.25,OK,
+baltic_03.pdf,Baltic Cloud Services SIA,BCS-1182,2026-10-17,2026-10-31,Westbrook Clinics,EUR,3,764.0,160.44,924.44,OK,
+baltic_04.pdf,Baltic Cloud Services SIA,BCS-1183,2026-10-26,2026-11-09,Westbrook Clinics,EUR,6,2329.5,489.2,2818.7,OK,
+baltic_05.pdf,Baltic Cloud Services SIA,BCS-1184,2026-09-24,2026-10-08,Pinecrest Hotels,EUR,5,944.5,198.35,1142.85,OK,
+baltic_06.pdf,Baltic Cloud Services SIA,BCS-1185,2026-10-23,2026-11-06,Bluefin Analytics,EUR,3,1204.0,252.84,1456.84,CHECK,"line 1: 1.5 x 45.00 = 67.50, invoice shows 68.00"
+baltic_07.pdf,Baltic Cloud Services SIA,BCS-1186,2026-11-18,2026-12-02,Orchard Foods,EUR,3,913.0,191.73,1104.73,OK,
+baltic_08.pdf,Baltic Cloud Services SIA,BCS-1187,2026-09-20,2026-10-04,Westbrook Clinics,EUR,2,610.0,128.1,738.1,OK,
+greenleaf_01.pdf,Greenleaf Logistics Ltd,GL/26/0095,2026-11-28,2026-12-28,Harborview Dental,GBP,3,799.4,159.88,959.28,OK,
+greenleaf_02.pdf,Greenleaf Logistics Ltd,GL/26/0096,2026-11-16,2026-12-16,Pinecrest Hotels,GBP,6,3201.15,640.23,3841.38,OK,
+greenleaf_03.pdf,Greenleaf Logistics Ltd,GL/26/0097,2026-10-19,2026-11-18,Acme Retail Group,GBP,2,74.5,14.9,89.4,OK,
+greenleaf_04.pdf,Greenleaf Logistics Ltd,GL/26/0098,2026-10-15,2026-11-14,Westbrook Clinics,GBP,4,454.4,90.88,545.28,OK,
+greenleaf_05.pdf,Greenleaf Logistics Ltd,GL/26/0099,2026-10-12,2026-11-11,Harborview Dental,GBP,2,243.1,48.62,301.72,CHECK,"subtotal + tax = 291.72, invoice shows 301.72"
+greenleaf_06.pdf,Greenleaf Logistics Ltd,GL/26/0100,2026-09-20,2026-10-20,Copperline Studios,GBP,6,4409.65,881.93,5291.58,OK,
+greenleaf_07.pdf,Greenleaf Logistics Ltd,GL/26/0101,2026-09-05,2026-10-05,Westbrook Clinics,GBP,3,1006.75,201.35,1208.1,OK,
+greenleaf_08.pdf,Greenleaf Logistics Ltd,GL/26/0102,2026-11-22,2026-12-22,Pinecrest Hotels,GBP,3,265.25,53.05,318.3,OK,
+northwind_01.pdf,Northwind Office Supply Co.,NW-2026-0401,2026-09-16,2026-10-16,Westbrook Clinics,USD,4,3894.3,321.28,4215.58,OK,
+northwind_02.pdf,Northwind Office Supply Co.,NW-2026-0402,2026-11-15,2026-12-15,Westbrook Clinics,USD,5,4594.85,379.08,4973.93,OK,
+northwind_03.pdf,Northwind Office Supply Co.,NW-2026-0403,2026-11-26,2026-12-26,Bluefin Analytics,USD,4,5535.0,456.64,5991.64,CHECK,NW-2026-0403 also used in northwind_07.pdf
+northwind_04.pdf,Northwind Office Supply Co.,NW-2026-0404,2026-10-14,2026-11-13,Summit Legal LLP,USD,2,387.0,31.93,418.93,OK,
+northwind_05.pdf,Northwind Office Supply Co.,NW-2026-0405,2026-09-04,2026-10-04,Bluefin Analytics,USD,4,3400.4,280.53,3680.93,OK,
+northwind_06.pdf,Northwind Office Supply Co.,NW-2026-0406,2026-10-25,2026-11-24,Pinecrest Hotels,USD,6,5043.85,416.12,5459.97,OK,
+northwind_07.pdf,Northwind Office Supply Co.,NW-2026-0403,2026-09-17,2026-10-17,Westbrook Clinics,USD,2,2845.0,234.71,3079.71,CHECK,NW-2026-0403 also used in northwind_03.pdf
+northwind_08.pdf,Northwind Office Supply Co.,NW-2026-0408,2026-09-19,2026-10-19,Copperline Studios,USD,5,1064.0,87.78,1151.78,OK,

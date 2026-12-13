@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+body{background:#0e1726;color:#edf3ff;font:22px 'Segoe UI',sans-serif;
+width:1600px;height:1200px;padding:64px 78px;display:flex;flex-direction:column;
+justify-content:space-between}
+header,section,footer,.bar,article>div{display:flex;align-items:center;justify-content:space-between}
+small{font-size:19px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#5eead4}
+h1{font-size:68px;line-height:1.08;letter-spacing:-2px;margin:17px 0}
+strong{color:#5eead4}
+p,aside{color:#afbed5}
+aside{display:grid;grid-template-columns:repeat(2,210px);gap:14px;font-size:19px}
+aside div,section{background:#16233a;border:1px solid #2b3d58;border-radius:18px;padding:16px 24px}
+b{display:block;color:white;font:700 40px Consolas,monospace}
+section{padding:24px 32px;gap:40px}
+section>div:first-child{width:375px}
+section h2{font-size:29px;margin-bottom:5px}
+section p{font-size:19px}
+section>div:last-child{flex:1}
+.bar{gap:20px;font-size:21px}
+.bar+.bar{margin-top:16px}
+.bar span{width:225px}
+.bar b{font-size:27px;width:75px;text-align:right}
+.bar i{flex:1;background:#304361;height:15px;border-radius:6px;overflow:hidden}
+.bar u{display:block;background:#9eb0ca;height:100%}
+.bar:last-child u{background:#5eead4}
+article{background:#f7f9fc;color:#17233c;border-radius:19px;overflow:hidden}
+article>div{padding:0 25px;height:62px;background:#e6edf7;font-weight:600}
+article span{color:#526783;font-weight:400;font-size:18px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:20px}
+th,td{text-align:left;padding:0 24px;height:49px;white-space:nowrap;overflow:hidden;
+text-overflow:ellipsis;border-bottom:1px solid #dfe6f0}
+th{background:#1f2a44;color:white;font-size:18px}
+th:first-child{width:36%}
+th:nth-child(2){width:17%}
+th:nth-child(3){width:15%}
+th:nth-child(n+4),td:nth-child(n+4){text-align:right}
+td:nth-child(n+4){font:20px Consolas,monospace}
+td:last-child{color:#087b65;font:22px 'Segoe UI Symbol'}
+footer{gap:16px;justify-content:flex-start}
+footer span{border:1px solid #31425e;border-radius:28px;padding:9px 23px;color:#c2d1e8;font-size:19px}
+</style>
+    <body><header><div><small>Python automation &nbsp; / &nbsp; Web scraping</small>
+    <h1>JavaScript-rendered shop<br><strong>→ clean Excel</strong></h1>
+    <p>AJAX pagination and infinite scroll with Playwright</p></div><aside><div><b>147</b>Products</div><div><b>3</b>Subcategories</div><div><b>0</b>Failures</div><div><b>145.4 s</b>Run time</div></aside></header>
+    <section><div><h2>Products found</h2><p>Initial HTML vs. all AJAX pages</p></div>
+    <div><div class='bar'><span>Static HTML</span><i><u style='width:0.0%'></u></i><b>0</b></div><div class='bar'><span>Playwright</span><i><u style='width:100.0%'></u></i><b>147</b></div></div></section>
+    <article><div>products.xlsx &nbsp; / &nbsp; Products<span>Sample rows &nbsp; · &nbsp; Summary &nbsp; · &nbsp; Run info</span></div>
+    <table><tr><th>Title</th><th>Category</th><th>Subcategory</th><th>Price (USD)</th>
+    <th>Reviews</th><th>Stars</th></tr><tr><td>Asus VivoBook X441NA-GA190</td><td>Computers</td><td>Laptops</td><td>295.99</td><td>14</td><td>★★★</td></tr><tr><td>Prestigio SmartBook 133S Dark Grey</td><td>Computers</td><td>Laptops</td><td>299.00</td><td>8</td><td>★★</td></tr><tr><td>Prestigio SmartBook 133S Gold</td><td>Computers</td><td>Laptops</td><td>299.00</td><td>12</td><td>★★★★</td></tr><tr><td>Lenovo IdeaTab</td><td>Computers</td><td>Tablets</td><td>69.99</td><td>7</td><td>★★★</td></tr><tr><td>IdeaTab A3500L</td><td>Computers</td><td>Tablets</td><td>88.99</td><td>7</td><td>★★★★</td></tr><tr><td>Acer Iconia</td><td>Computers</td><td>Tablets</td><td>96.99</td><td>7</td><td>★</td></tr><tr><td>Nokia 123</td><td>Phones</td><td>Touch</td><td>24.99</td><td>11</td><td>★★★</td></tr><tr><td>LG Optimus</td><td>Phones</td><td>Touch</td><td>57.99</td><td>11</td><td>★★★</td></tr><tr><td>Samsung Galaxy</td><td>Phones</td><td>Touch</td><td>93.99</td><td>3</td><td>★★★</td></tr></table></article>
+    <footer><span>Python</span><span>Playwright</span><span>Chromium</span>
+    <span>URL deduplication</span><span>Excel + CSV</span></footer></body></html>

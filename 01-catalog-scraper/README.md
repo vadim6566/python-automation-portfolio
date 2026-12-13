@@ -1,0 +1,46 @@
+# Product Catalog Scraper → Excel
+
+Collects a full online product catalog into a clean, analysis-ready spreadsheet.
+
+![Cover](portfolio/cover.png)
+
+## What it does
+
+1. Walks every listing page by following the "next" link (pagination).
+2. Opens each product page in parallel and extracts title, category, price, rating, stock, UPC, image URL and description.
+3. Cleans the data: prices become numbers, star ratings become 1–5, "In stock (12 available)" becomes `12`.
+4. Exports:
+   - `output/products.xlsx` with three sheets:
+     - **Products**: all rows, frozen header, filters, price format, clickable links;
+     - **Summary by category**: count, average/min/max price, average rating and units in stock;
+     - **Run info**: source, time of collection, row count, failed pages, run time.
+   - `output/products.csv`, UTF-8 with BOM, so Excel opens it correctly.
+
+Reliability: automatic retries with back-off for 429/5xx responses, request timeouts, a polite delay between requests, and a failed page is logged and skipped instead of stopping the run.
+
+## Demo result
+
+Target: [books.toscrape.com](https://books.toscrape.com), a public sandbox made for scraping practice.
+
+| Metric | Value |
+|---|---|
+| Products collected | 1,000 |
+| Categories | 50 |
+| Failed pages | 0 |
+| Run time | ~62 s (8 parallel workers) |
+
+## Run it
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+pip install -r requirements.txt
+
+python scraper.py                 # full catalog
+python scraper.py --max-pages 3   # quick test
+python scraper.py --workers 4 --delay 0.3 --out results
+```
+
+## Adapting it to another site
+
+The pipeline stays the same; only the CSS selectors in `collect_product_urls()` and `parse_product()` change. Typical adaptations: login-protected catalogs, JavaScript-rendered pages (Playwright), scheduled runs, Google Sheets output, price-change tracking between runs.

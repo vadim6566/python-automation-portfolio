@@ -1,0 +1,904 @@
+[
+  {
+    "file": "northwind_01.pdf",
+    "vendor": "Northwind Office Supply Co.",
+    "invoice_no": "NW-2026-0401",
+    "invoice_date": "2026-09-16",
+    "due_date": "2026-10-16",
+    "client": "Westbrook Clinics",
+    "currency": "USD",
+    "subtotal": "3894.30",
+    "tax": "321.28",
+    "total": "4215.58",
+    "lines": [
+      [
+        "Ballpoint pens, pack of 50",
+        "18",
+        "9.95",
+        "179.10"
+      ],
+      [
+        "Shipping & handling",
+        "1",
+        "15.00",
+        "15.00"
+      ],
+      [
+        "Sticky notes 3x3, 12 pads",
+        "14",
+        "7.80",
+        "109.20"
+      ],
+      [
+        "Ergonomic office chair",
+        "19",
+        "189.00",
+        "3591.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "northwind_02.pdf",
+    "vendor": "Northwind Office Supply Co.",
+    "invoice_no": "NW-2026-0402",
+    "invoice_date": "2026-11-15",
+    "due_date": "2026-12-15",
+    "client": "Westbrook Clinics",
+    "currency": "USD",
+    "subtotal": "4594.85",
+    "tax": "379.08",
+    "total": "4973.93",
+    "lines": [
+      [
+        "Desk organizer set",
+        "10",
+        "23.50",
+        "235.00"
+      ],
+      [
+        "Printer paper A4, 5-ream box",
+        "4",
+        "18.40",
+        "73.60"
+      ],
+      [
+        "Sticky notes 3x3, 12 pads",
+        "15",
+        "7.80",
+        "117.00"
+      ],
+      [
+        "Whiteboard markers, 8 colors",
+        "1",
+        "11.25",
+        "11.25"
+      ],
+      [
+        "Ergonomic office chair",
+        "22",
+        "189.00",
+        "4158.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "northwind_03.pdf",
+    "vendor": "Northwind Office Supply Co.",
+    "invoice_no": "NW-2026-0403",
+    "invoice_date": "2026-11-26",
+    "due_date": "2026-12-26",
+    "client": "Bluefin Analytics",
+    "currency": "USD",
+    "subtotal": "5535.00",
+    "tax": "456.64",
+    "total": "5991.64",
+    "lines": [
+      [
+        "Desk organizer set",
+        "12",
+        "23.50",
+        "282.00"
+      ],
+      [
+        "Shipping & handling",
+        "1",
+        "15.00",
+        "15.00"
+      ],
+      [
+        "Laser toner cartridge, black",
+        "13",
+        "54.00",
+        "702.00"
+      ],
+      [
+        "Ergonomic office chair",
+        "24",
+        "189.00",
+        "4536.00"
+      ]
+    ],
+    "expected_issues": [
+      "DUPLICATE_INVOICE_NO"
+    ]
+  },
+  {
+    "file": "northwind_04.pdf",
+    "vendor": "Northwind Office Supply Co.",
+    "invoice_no": "NW-2026-0404",
+    "invoice_date": "2026-10-14",
+    "due_date": "2026-11-13",
+    "client": "Summit Legal LLP",
+    "currency": "USD",
+    "subtotal": "387.00",
+    "tax": "31.93",
+    "total": "418.93",
+    "lines": [
+      [
+        "Sticky notes 3x3, 12 pads",
+        "15",
+        "7.80",
+        "117.00"
+      ],
+      [
+        "Laser toner cartridge, black",
+        "5",
+        "54.00",
+        "270.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "northwind_05.pdf",
+    "vendor": "Northwind Office Supply Co.",
+    "invoice_no": "NW-2026-0405",
+    "invoice_date": "2026-09-04",
+    "due_date": "2026-10-04",
+    "client": "Bluefin Analytics",
+    "currency": "USD",
+    "subtotal": "3400.40",
+    "tax": "280.53",
+    "total": "3680.93",
+    "lines": [
+      [
+        "Ergonomic office chair",
+        "13",
+        "189.00",
+        "2457.00"
+      ],
+      [
+        "Desk organizer set",
+        "19",
+        "23.50",
+        "446.50"
+      ],
+      [
+        "Whiteboard markers, 8 colors",
+        "18",
+        "11.25",
+        "202.50"
+      ],
+      [
+        "Printer paper A4, 5-ream box",
+        "16",
+        "18.40",
+        "294.40"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "northwind_06.pdf",
+    "vendor": "Northwind Office Supply Co.",
+    "invoice_no": "NW-2026-0406",
+    "invoice_date": "2026-10-25",
+    "due_date": "2026-11-24",
+    "client": "Pinecrest Hotels",
+    "currency": "USD",
+    "subtotal": "5043.85",
+    "tax": "416.12",
+    "total": "5459.97",
+    "lines": [
+      [
+        "Shipping & handling",
+        "1",
+        "15.00",
+        "15.00"
+      ],
+      [
+        "Desk organizer set",
+        "16",
+        "23.50",
+        "376.00"
+      ],
+      [
+        "Sticky notes 3x3, 12 pads",
+        "17",
+        "7.80",
+        "132.60"
+      ],
+      [
+        "Laser toner cartridge, black",
+        "17",
+        "54.00",
+        "918.00"
+      ],
+      [
+        "Whiteboard markers, 8 colors",
+        "1",
+        "11.25",
+        "11.25"
+      ],
+      [
+        "Ergonomic office chair",
+        "19",
+        "189.00",
+        "3591.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "northwind_07.pdf",
+    "vendor": "Northwind Office Supply Co.",
+    "invoice_no": "NW-2026-0403",
+    "invoice_date": "2026-09-17",
+    "due_date": "2026-10-17",
+    "client": "Westbrook Clinics",
+    "currency": "USD",
+    "subtotal": "2845.00",
+    "tax": "234.71",
+    "total": "3079.71",
+    "lines": [
+      [
+        "Ballpoint pens, pack of 50",
+        "20",
+        "9.95",
+        "199.00"
+      ],
+      [
+        "Ergonomic office chair",
+        "14",
+        "189.00",
+        "2646.00"
+      ]
+    ],
+    "expected_issues": [
+      "DUPLICATE_INVOICE_NO"
+    ]
+  },
+  {
+    "file": "northwind_08.pdf",
+    "vendor": "Northwind Office Supply Co.",
+    "invoice_no": "NW-2026-0408",
+    "invoice_date": "2026-09-19",
+    "due_date": "2026-10-19",
+    "client": "Copperline Studios",
+    "currency": "USD",
+    "subtotal": "1064.00",
+    "tax": "87.78",
+    "total": "1151.78",
+    "lines": [
+      [
+        "Desk organizer set",
+        "23",
+        "23.50",
+        "540.50"
+      ],
+      [
+        "Whiteboard markers, 8 colors",
+        "18",
+        "11.25",
+        "202.50"
+      ],
+      [
+        "Printer paper A4, 5-ream box",
+        "9",
+        "18.40",
+        "165.60"
+      ],
+      [
+        "Shipping & handling",
+        "1",
+        "15.00",
+        "15.00"
+      ],
+      [
+        "Sticky notes 3x3, 12 pads",
+        "18",
+        "7.80",
+        "140.40"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "baltic_01.pdf",
+    "vendor": "Baltic Cloud Services SIA",
+    "invoice_no": "BCS-1180",
+    "invoice_date": "2026-11-25",
+    "due_date": "2026-12-09",
+    "client": "Summit Legal LLP",
+    "currency": "EUR",
+    "subtotal": "881.50",
+    "tax": "185.12",
+    "total": "1066.62",
+    "lines": [
+      [
+        "Domain renewal",
+        "13",
+        "18.00",
+        "234.00"
+      ],
+      [
+        "Load balancer, monthly",
+        "14",
+        "29.00",
+        "406.00"
+      ],
+      [
+        "Monitoring and alerts",
+        "7",
+        "12.00",
+        "84.00"
+      ],
+      [
+        "DevOps support, hours",
+        "3.5",
+        "45.00",
+        "157.50"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "baltic_02.pdf",
+    "vendor": "Baltic Cloud Services SIA",
+    "invoice_no": "BCS-1181",
+    "invoice_date": "2026-09-02",
+    "due_date": "2026-09-16",
+    "client": "Westbrook Clinics",
+    "currency": "EUR",
+    "subtotal": "925.00",
+    "tax": "194.25",
+    "total": "1119.25",
+    "lines": [
+      [
+        "Managed backup 500 GB",
+        "20",
+        "24.50",
+        "490.00"
+      ],
+      [
+        "Load balancer, monthly",
+        "15",
+        "29.00",
+        "435.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "baltic_03.pdf",
+    "vendor": "Baltic Cloud Services SIA",
+    "invoice_no": "BCS-1182",
+    "invoice_date": "2026-10-17",
+    "due_date": "2026-10-31",
+    "client": "Westbrook Clinics",
+    "currency": "EUR",
+    "subtotal": "764.00",
+    "tax": "160.44",
+    "total": "924.44",
+    "lines": [
+      [
+        "SSL certificate, 1 year",
+        "1",
+        "59.00",
+        "59.00"
+      ],
+      [
+        "Load balancer, monthly",
+        "15",
+        "29.00",
+        "435.00"
+      ],
+      [
+        "DevOps support, hours",
+        "6",
+        "45.00",
+        "270.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "baltic_04.pdf",
+    "vendor": "Baltic Cloud Services SIA",
+    "invoice_no": "BCS-1183",
+    "invoice_date": "2026-10-26",
+    "due_date": "2026-11-09",
+    "client": "Westbrook Clinics",
+    "currency": "EUR",
+    "subtotal": "2329.50",
+    "tax": "489.20",
+    "total": "2818.70",
+    "lines": [
+      [
+        "Load balancer, monthly",
+        "15",
+        "29.00",
+        "435.00"
+      ],
+      [
+        "Cloud server S2, monthly",
+        "23",
+        "39.00",
+        "897.00"
+      ],
+      [
+        "SSL certificate, 1 year",
+        "1",
+        "59.00",
+        "59.00"
+      ],
+      [
+        "Domain renewal",
+        "23",
+        "18.00",
+        "414.00"
+      ],
+      [
+        "Managed backup 500 GB",
+        "17",
+        "24.50",
+        "416.50"
+      ],
+      [
+        "Monitoring and alerts",
+        "9",
+        "12.00",
+        "108.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "baltic_05.pdf",
+    "vendor": "Baltic Cloud Services SIA",
+    "invoice_no": "BCS-1184",
+    "invoice_date": "2026-09-24",
+    "due_date": "2026-10-08",
+    "client": "Pinecrest Hotels",
+    "currency": "EUR",
+    "subtotal": "944.50",
+    "tax": "198.35",
+    "total": "1142.85",
+    "lines": [
+      [
+        "Monitoring and alerts",
+        "9",
+        "12.00",
+        "108.00"
+      ],
+      [
+        "Load balancer, monthly",
+        "16",
+        "29.00",
+        "464.00"
+      ],
+      [
+        "DevOps support, hours",
+        "3.5",
+        "45.00",
+        "157.50"
+      ],
+      [
+        "Cloud server S2, monthly",
+        "4",
+        "39.00",
+        "156.00"
+      ],
+      [
+        "SSL certificate, 1 year",
+        "1",
+        "59.00",
+        "59.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "baltic_06.pdf",
+    "vendor": "Baltic Cloud Services SIA",
+    "invoice_no": "BCS-1185",
+    "invoice_date": "2026-10-23",
+    "due_date": "2026-11-06",
+    "client": "Bluefin Analytics",
+    "currency": "EUR",
+    "subtotal": "1204.00",
+    "tax": "252.84",
+    "total": "1456.84",
+    "lines": [
+      [
+        "DevOps support, hours",
+        "1.5",
+        "45.00",
+        "68.00"
+      ],
+      [
+        "Cloud server S2, monthly",
+        "15",
+        "39.00",
+        "585.00"
+      ],
+      [
+        "Load balancer, monthly",
+        "19",
+        "29.00",
+        "551.00"
+      ]
+    ],
+    "expected_issues": [
+      "LINE_MATH"
+    ]
+  },
+  {
+    "file": "baltic_07.pdf",
+    "vendor": "Baltic Cloud Services SIA",
+    "invoice_no": "BCS-1186",
+    "invoice_date": "2026-11-18",
+    "due_date": "2026-12-02",
+    "client": "Orchard Foods",
+    "currency": "EUR",
+    "subtotal": "913.00",
+    "tax": "191.73",
+    "total": "1104.73",
+    "lines": [
+      [
+        "Managed backup 500 GB",
+        "2",
+        "24.50",
+        "49.00"
+      ],
+      [
+        "Cloud server S2, monthly",
+        "18",
+        "39.00",
+        "702.00"
+      ],
+      [
+        "Domain renewal",
+        "9",
+        "18.00",
+        "162.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "baltic_08.pdf",
+    "vendor": "Baltic Cloud Services SIA",
+    "invoice_no": "BCS-1187",
+    "invoice_date": "2026-09-20",
+    "due_date": "2026-10-04",
+    "client": "Westbrook Clinics",
+    "currency": "EUR",
+    "subtotal": "610.00",
+    "tax": "128.10",
+    "total": "738.10",
+    "lines": [
+      [
+        "SSL certificate, 1 year",
+        "1",
+        "59.00",
+        "59.00"
+      ],
+      [
+        "Load balancer, monthly",
+        "19",
+        "29.00",
+        "551.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "greenleaf_01.pdf",
+    "vendor": "Greenleaf Logistics Ltd",
+    "invoice_no": "GL/26/0095",
+    "invoice_date": "2026-11-28",
+    "due_date": "2026-12-28",
+    "client": "Harborview Dental",
+    "currency": "GBP",
+    "subtotal": "799.40",
+    "tax": "159.88",
+    "total": "959.28",
+    "lines": [
+      [
+        "Fuel surcharge",
+        "1",
+        "22.40",
+        "22.40"
+      ],
+      [
+        "Same-day courier, Bristol",
+        "19",
+        "38.00",
+        "722.00"
+      ],
+      [
+        "Customs documentation",
+        "1",
+        "55.00",
+        "55.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "greenleaf_02.pdf",
+    "vendor": "Greenleaf Logistics Ltd",
+    "invoice_no": "GL/26/0096",
+    "invoice_date": "2026-11-16",
+    "due_date": "2026-12-16",
+    "client": "Pinecrest Hotels",
+    "currency": "GBP",
+    "subtotal": "3201.15",
+    "tax": "640.23",
+    "total": "3841.38",
+    "lines": [
+      [
+        "Freight UK-EU, per pallet",
+        "17",
+        "145.00",
+        "2465.00"
+      ],
+      [
+        "Pallet storage, per week",
+        "14",
+        "6.50",
+        "91.00"
+      ],
+      [
+        "Customs documentation",
+        "1",
+        "55.00",
+        "55.00"
+      ],
+      [
+        "Same-day courier, Bristol",
+        "13",
+        "38.00",
+        "494.00"
+      ],
+      [
+        "Packing materials",
+        "5",
+        "14.75",
+        "73.75"
+      ],
+      [
+        "Fuel surcharge",
+        "1",
+        "22.40",
+        "22.40"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "greenleaf_03.pdf",
+    "vendor": "Greenleaf Logistics Ltd",
+    "invoice_no": "GL/26/0097",
+    "invoice_date": "2026-10-19",
+    "due_date": "2026-11-18",
+    "client": "Acme Retail Group",
+    "currency": "GBP",
+    "subtotal": "74.50",
+    "tax": "14.90",
+    "total": "89.40",
+    "lines": [
+      [
+        "Pallet storage, per week",
+        "3",
+        "6.50",
+        "19.50"
+      ],
+      [
+        "Customs documentation",
+        "1",
+        "55.00",
+        "55.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "greenleaf_04.pdf",
+    "vendor": "Greenleaf Logistics Ltd",
+    "invoice_no": "GL/26/0098",
+    "invoice_date": "2026-10-15",
+    "due_date": "2026-11-14",
+    "client": "Westbrook Clinics",
+    "currency": "GBP",
+    "subtotal": "454.40",
+    "tax": "90.88",
+    "total": "545.28",
+    "lines": [
+      [
+        "Insurance cover, per shipment",
+        "11",
+        "9.90",
+        "108.90"
+      ],
+      [
+        "Pallet storage, per week",
+        "22",
+        "6.50",
+        "143.00"
+      ],
+      [
+        "Packing materials",
+        "10",
+        "14.75",
+        "147.50"
+      ],
+      [
+        "Customs documentation",
+        "1",
+        "55.00",
+        "55.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "greenleaf_05.pdf",
+    "vendor": "Greenleaf Logistics Ltd",
+    "invoice_no": "GL/26/0099",
+    "invoice_date": "2026-10-12",
+    "due_date": "2026-11-11",
+    "client": "Harborview Dental",
+    "currency": "GBP",
+    "subtotal": "243.10",
+    "tax": "48.62",
+    "total": "301.72",
+    "lines": [
+      [
+        "Customs documentation",
+        "1",
+        "55.00",
+        "55.00"
+      ],
+      [
+        "Insurance cover, per shipment",
+        "19",
+        "9.90",
+        "188.10"
+      ]
+    ],
+    "expected_issues": [
+      "TOTAL_MISMATCH"
+    ]
+  },
+  {
+    "file": "greenleaf_06.pdf",
+    "vendor": "Greenleaf Logistics Ltd",
+    "invoice_no": "GL/26/0100",
+    "invoice_date": "2026-09-20",
+    "due_date": "2026-10-20",
+    "client": "Copperline Studios",
+    "currency": "GBP",
+    "subtotal": "4409.65",
+    "tax": "881.93",
+    "total": "5291.58",
+    "lines": [
+      [
+        "Fuel surcharge",
+        "1",
+        "22.40",
+        "22.40"
+      ],
+      [
+        "Same-day courier, Bristol",
+        "22",
+        "38.00",
+        "836.00"
+      ],
+      [
+        "Customs documentation",
+        "1",
+        "55.00",
+        "55.00"
+      ],
+      [
+        "Freight UK-EU, per pallet",
+        "23",
+        "145.00",
+        "3335.00"
+      ],
+      [
+        "Packing materials",
+        "3",
+        "14.75",
+        "44.25"
+      ],
+      [
+        "Pallet storage, per week",
+        "18",
+        "6.50",
+        "117.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "greenleaf_07.pdf",
+    "vendor": "Greenleaf Logistics Ltd",
+    "invoice_no": "GL/26/0101",
+    "invoice_date": "2026-09-05",
+    "due_date": "2026-10-05",
+    "client": "Westbrook Clinics",
+    "currency": "GBP",
+    "subtotal": "1006.75",
+    "tax": "201.35",
+    "total": "1208.10",
+    "lines": [
+      [
+        "Packing materials",
+        "21",
+        "14.75",
+        "309.75"
+      ],
+      [
+        "Same-day courier, Bristol",
+        "18",
+        "38.00",
+        "684.00"
+      ],
+      [
+        "Pallet storage, per week",
+        "2",
+        "6.50",
+        "13.00"
+      ]
+    ],
+    "expected_issues": []
+  },
+  {
+    "file": "greenleaf_08.pdf",
+    "vendor": "Greenleaf Logistics Ltd",
+    "invoice_no": "GL/26/0102",
+    "invoice_date": "2026-11-22",
+    "due_date": "2026-12-22",
+    "client": "Pinecrest Hotels",
+    "currency": "GBP",
+    "subtotal": "265.25",
+    "tax": "53.05",
+    "total": "318.30",
+    "lines": [
+      [
+        "Customs documentation",
+        "1",
+        "55.00",
+        "55.00"
+      ],
+      [
+        "Packing materials",
+        "5",
+        "14.75",
+        "73.75"
+      ],
+      [
+        "Pallet storage, per week",
+        "21",
+        "6.50",
+        "136.50"
+      ]
+    ],
+    "expected_issues": []
+  }
+]

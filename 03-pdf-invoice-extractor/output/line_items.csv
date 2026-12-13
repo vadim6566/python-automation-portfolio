@@ -1,0 +1,90 @@
+﻿file,vendor,invoice_no,line,description,qty,unit_price,amount,currency
+baltic_01.pdf,Baltic Cloud Services SIA,BCS-1180,1,Domain renewal,13.0,18.0,234.0,EUR
+baltic_01.pdf,Baltic Cloud Services SIA,BCS-1180,2,"Load balancer, monthly",14.0,29.0,406.0,EUR
+baltic_01.pdf,Baltic Cloud Services SIA,BCS-1180,3,Monitoring and alerts,7.0,12.0,84.0,EUR
+baltic_01.pdf,Baltic Cloud Services SIA,BCS-1180,4,"DevOps support, hours",3.5,45.0,157.5,EUR
+baltic_02.pdf,Baltic Cloud Services SIA,BCS-1181,1,Managed backup 500 GB,20.0,24.5,490.0,EUR
+baltic_02.pdf,Baltic Cloud Services SIA,BCS-1181,2,"Load balancer, monthly",15.0,29.0,435.0,EUR
+baltic_03.pdf,Baltic Cloud Services SIA,BCS-1182,1,"SSL certificate, 1 year",1.0,59.0,59.0,EUR
+baltic_03.pdf,Baltic Cloud Services SIA,BCS-1182,2,"Load balancer, monthly",15.0,29.0,435.0,EUR
+baltic_03.pdf,Baltic Cloud Services SIA,BCS-1182,3,"DevOps support, hours",6.0,45.0,270.0,EUR
+baltic_04.pdf,Baltic Cloud Services SIA,BCS-1183,1,"Load balancer, monthly",15.0,29.0,435.0,EUR
+baltic_04.pdf,Baltic Cloud Services SIA,BCS-1183,2,"Cloud server S2, monthly",23.0,39.0,897.0,EUR
+baltic_04.pdf,Baltic Cloud Services SIA,BCS-1183,3,"SSL certificate, 1 year",1.0,59.0,59.0,EUR
+baltic_04.pdf,Baltic Cloud Services SIA,BCS-1183,4,Domain renewal,23.0,18.0,414.0,EUR
+baltic_04.pdf,Baltic Cloud Services SIA,BCS-1183,5,Managed backup 500 GB,17.0,24.5,416.5,EUR
+baltic_04.pdf,Baltic Cloud Services SIA,BCS-1183,6,Monitoring and alerts,9.0,12.0,108.0,EUR
+baltic_05.pdf,Baltic Cloud Services SIA,BCS-1184,1,Monitoring and alerts,9.0,12.0,108.0,EUR
+baltic_05.pdf,Baltic Cloud Services SIA,BCS-1184,2,"Load balancer, monthly",16.0,29.0,464.0,EUR
+baltic_05.pdf,Baltic Cloud Services SIA,BCS-1184,3,"DevOps support, hours",3.5,45.0,157.5,EUR
+baltic_05.pdf,Baltic Cloud Services SIA,BCS-1184,4,"Cloud server S2, monthly",4.0,39.0,156.0,EUR
+baltic_05.pdf,Baltic Cloud Services SIA,BCS-1184,5,"SSL certificate, 1 year",1.0,59.0,59.0,EUR
+baltic_06.pdf,Baltic Cloud Services SIA,BCS-1185,1,"DevOps support, hours",1.5,45.0,68.0,EUR
+baltic_06.pdf,Baltic Cloud Services SIA,BCS-1185,2,"Cloud server S2, monthly",15.0,39.0,585.0,EUR
+baltic_06.pdf,Baltic Cloud Services SIA,BCS-1185,3,"Load balancer, monthly",19.0,29.0,551.0,EUR
+baltic_07.pdf,Baltic Cloud Services SIA,BCS-1186,1,Managed backup 500 GB,2.0,24.5,49.0,EUR
+baltic_07.pdf,Baltic Cloud Services SIA,BCS-1186,2,"Cloud server S2, monthly",18.0,39.0,702.0,EUR
+baltic_07.pdf,Baltic Cloud Services SIA,BCS-1186,3,Domain renewal,9.0,18.0,162.0,EUR
+baltic_08.pdf,Baltic Cloud Services SIA,BCS-1187,1,"SSL certificate, 1 year",1.0,59.0,59.0,EUR
+baltic_08.pdf,Baltic Cloud Services SIA,BCS-1187,2,"Load balancer, monthly",19.0,29.0,551.0,EUR
+greenleaf_01.pdf,Greenleaf Logistics Ltd,GL/26/0095,1,Fuel surcharge,1.0,22.4,22.4,GBP
+greenleaf_01.pdf,Greenleaf Logistics Ltd,GL/26/0095,2,"Same-day courier, Bristol",19.0,38.0,722.0,GBP
+greenleaf_01.pdf,Greenleaf Logistics Ltd,GL/26/0095,3,Customs documentation,1.0,55.0,55.0,GBP
+greenleaf_02.pdf,Greenleaf Logistics Ltd,GL/26/0096,1,"Freight UK-EU, per pallet",17.0,145.0,2465.0,GBP
+greenleaf_02.pdf,Greenleaf Logistics Ltd,GL/26/0096,2,"Pallet storage, per week",14.0,6.5,91.0,GBP
+greenleaf_02.pdf,Greenleaf Logistics Ltd,GL/26/0096,3,Customs documentation,1.0,55.0,55.0,GBP
+greenleaf_02.pdf,Greenleaf Logistics Ltd,GL/26/0096,4,"Same-day courier, Bristol",13.0,38.0,494.0,GBP
+greenleaf_02.pdf,Greenleaf Logistics Ltd,GL/26/0096,5,Packing materials,5.0,14.75,73.75,GBP
+greenleaf_02.pdf,Greenleaf Logistics Ltd,GL/26/0096,6,Fuel surcharge,1.0,22.4,22.4,GBP
+greenleaf_03.pdf,Greenleaf Logistics Ltd,GL/26/0097,1,"Pallet storage, per week",3.0,6.5,19.5,GBP
+greenleaf_03.pdf,Greenleaf Logistics Ltd,GL/26/0097,2,Customs documentation,1.0,55.0,55.0,GBP
+greenleaf_04.pdf,Greenleaf Logistics Ltd,GL/26/0098,1,"Insurance cover, per shipment",11.0,9.9,108.9,GBP
+greenleaf_04.pdf,Greenleaf Logistics Ltd,GL/26/0098,2,"Pallet storage, per week",22.0,6.5,143.0,GBP
+greenleaf_04.pdf,Greenleaf Logistics Ltd,GL/26/0098,3,Packing materials,10.0,14.75,147.5,GBP
+greenleaf_04.pdf,Greenleaf Logistics Ltd,GL/26/0098,4,Customs documentation,1.0,55.0,55.0,GBP
+greenleaf_05.pdf,Greenleaf Logistics Ltd,GL/26/0099,1,Customs documentation,1.0,55.0,55.0,GBP
+greenleaf_05.pdf,Greenleaf Logistics Ltd,GL/26/0099,2,"Insurance cover, per shipment",19.0,9.9,188.1,GBP
+greenleaf_06.pdf,Greenleaf Logistics Ltd,GL/26/0100,1,Fuel surcharge,1.0,22.4,22.4,GBP
+greenleaf_06.pdf,Greenleaf Logistics Ltd,GL/26/0100,2,"Same-day courier, Bristol",22.0,38.0,836.0,GBP
+greenleaf_06.pdf,Greenleaf Logistics Ltd,GL/26/0100,3,Customs documentation,1.0,55.0,55.0,GBP
+greenleaf_06.pdf,Greenleaf Logistics Ltd,GL/26/0100,4,"Freight UK-EU, per pallet",23.0,145.0,3335.0,GBP
+greenleaf_06.pdf,Greenleaf Logistics Ltd,GL/26/0100,5,Packing materials,3.0,14.75,44.25,GBP
+greenleaf_06.pdf,Greenleaf Logistics Ltd,GL/26/0100,6,"Pallet storage, per week",18.0,6.5,117.0,GBP
+greenleaf_07.pdf,Greenleaf Logistics Ltd,GL/26/0101,1,Packing materials,21.0,14.75,309.75,GBP
+greenleaf_07.pdf,Greenleaf Logistics Ltd,GL/26/0101,2,"Same-day courier, Bristol",18.0,38.0,684.0,GBP
+greenleaf_07.pdf,Greenleaf Logistics Ltd,GL/26/0101,3,"Pallet storage, per week",2.0,6.5,13.0,GBP
+greenleaf_08.pdf,Greenleaf Logistics Ltd,GL/26/0102,1,Customs documentation,1.0,55.0,55.0,GBP
+greenleaf_08.pdf,Greenleaf Logistics Ltd,GL/26/0102,2,Packing materials,5.0,14.75,73.75,GBP
+greenleaf_08.pdf,Greenleaf Logistics Ltd,GL/26/0102,3,"Pallet storage, per week",21.0,6.5,136.5,GBP
+northwind_01.pdf,Northwind Office Supply Co.,NW-2026-0401,1,"Ballpoint pens, pack of 50",18.0,9.95,179.1,USD
+northwind_01.pdf,Northwind Office Supply Co.,NW-2026-0401,2,Shipping & handling,1.0,15.0,15.0,USD
+northwind_01.pdf,Northwind Office Supply Co.,NW-2026-0401,3,"Sticky notes 3x3, 12 pads",14.0,7.8,109.2,USD
+northwind_01.pdf,Northwind Office Supply Co.,NW-2026-0401,4,Ergonomic office chair,19.0,189.0,3591.0,USD
+northwind_02.pdf,Northwind Office Supply Co.,NW-2026-0402,1,Desk organizer set,10.0,23.5,235.0,USD
+northwind_02.pdf,Northwind Office Supply Co.,NW-2026-0402,2,"Printer paper A4, 5-ream box",4.0,18.4,73.6,USD
+northwind_02.pdf,Northwind Office Supply Co.,NW-2026-0402,3,"Sticky notes 3x3, 12 pads",15.0,7.8,117.0,USD
+northwind_02.pdf,Northwind Office Supply Co.,NW-2026-0402,4,"Whiteboard markers, 8 colors",1.0,11.25,11.25,USD
+northwind_02.pdf,Northwind Office Supply Co.,NW-2026-0402,5,Ergonomic office chair,22.0,189.0,4158.0,USD
+northwind_03.pdf,Northwind Office Supply Co.,NW-2026-0403,1,Desk organizer set,12.0,23.5,282.0,USD
+northwind_03.pdf,Northwind Office Supply Co.,NW-2026-0403,2,Shipping & handling,1.0,15.0,15.0,USD
+northwind_03.pdf,Northwind Office Supply Co.,NW-2026-0403,3,"Laser toner cartridge, black",13.0,54.0,702.0,USD
+northwind_03.pdf,Northwind Office Supply Co.,NW-2026-0403,4,Ergonomic office chair,24.0,189.0,4536.0,USD
+northwind_04.pdf,Northwind Office Supply Co.,NW-2026-0404,1,"Sticky notes 3x3, 12 pads",15.0,7.8,117.0,USD
+northwind_04.pdf,Northwind Office Supply Co.,NW-2026-0404,2,"Laser toner cartridge, black",5.0,54.0,270.0,USD
+northwind_05.pdf,Northwind Office Supply Co.,NW-2026-0405,1,Ergonomic office chair,13.0,189.0,2457.0,USD
+northwind_05.pdf,Northwind Office Supply Co.,NW-2026-0405,2,Desk organizer set,19.0,23.5,446.5,USD
+northwind_05.pdf,Northwind Office Supply Co.,NW-2026-0405,3,"Whiteboard markers, 8 colors",18.0,11.25,202.5,USD
+northwind_05.pdf,Northwind Office Supply Co.,NW-2026-0405,4,"Printer paper A4, 5-ream box",16.0,18.4,294.4,USD
+northwind_06.pdf,Northwind Office Supply Co.,NW-2026-0406,1,Shipping & handling,1.0,15.0,15.0,USD
+northwind_06.pdf,Northwind Office Supply Co.,NW-2026-0406,2,Desk organizer set,16.0,23.5,376.0,USD
+northwind_06.pdf,Northwind Office Supply Co.,NW-2026-0406,3,"Sticky notes 3x3, 12 pads",17.0,7.8,132.6,USD
+northwind_06.pdf,Northwind Office Supply Co.,NW-2026-0406,4,"Laser toner cartridge, black",17.0,54.0,918.0,USD
+northwind_06.pdf,Northwind Office Supply Co.,NW-2026-0406,5,"Whiteboard markers, 8 colors",1.0,11.25,11.25,USD
+northwind_06.pdf,Northwind Office Supply Co.,NW-2026-0406,6,Ergonomic office chair,19.0,189.0,3591.0,USD
+northwind_07.pdf,Northwind Office Supply Co.,NW-2026-0403,1,"Ballpoint pens, pack of 50",20.0,9.95,199.0,USD
+northwind_07.pdf,Northwind Office Supply Co.,NW-2026-0403,2,Ergonomic office chair,14.0,189.0,2646.0,USD
+northwind_08.pdf,Northwind Office Supply Co.,NW-2026-0408,1,Desk organizer set,23.0,23.5,540.5,USD
+northwind_08.pdf,Northwind Office Supply Co.,NW-2026-0408,2,"Whiteboard markers, 8 colors",18.0,11.25,202.5,USD
+northwind_08.pdf,Northwind Office Supply Co.,NW-2026-0408,3,"Printer paper A4, 5-ream box",9.0,18.4,165.6,USD
+northwind_08.pdf,Northwind Office Supply Co.,NW-2026-0408,4,Shipping & handling,1.0,15.0,15.0,USD
+northwind_08.pdf,Northwind Office Supply Co.,NW-2026-0408,5,"Sticky notes 3x3, 12 pads",18.0,7.8,140.4,USD

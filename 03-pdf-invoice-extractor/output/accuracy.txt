@@ -1,0 +1,4 @@
+Invoices:        24/24 extracted
+Header fields:   216/216 correct (100.0%)
+Line items:      89/89 correct (100.0%)
+Planted issues:  4/4 caught, 0 false alarm(s)

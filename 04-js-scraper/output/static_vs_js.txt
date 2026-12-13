@@ -1,0 +1,9 @@
+Listing | Static HTML | Playwright
+Computers / Laptops | 0 | 117
+Computers / Tablets | 0 | 21
+Phones / Touch | 0 | 9
+Total | 0 | 147
+
+Static HTML counts unique product links in one GET per listing.
+Playwright counts unique products across all AJAX pages.
+Run started 2026-12-13T22:54:54+02:00

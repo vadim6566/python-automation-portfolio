@@ -1,0 +1,17 @@
+[
+  [
+    "Computers",
+    "Laptops",
+    "https://webscraper.io/test-sites/e-commerce/ajax/computers/laptops"
+  ],
+  [
+    "Computers",
+    "Tablets",
+    "https://webscraper.io/test-sites/e-commerce/ajax/computers/tablets"
+  ],
+  [
+    "Phones",
+    "Touch",
+    "https://webscraper.io/test-sites/e-commerce/ajax/phones/touch"
+  ]
+]

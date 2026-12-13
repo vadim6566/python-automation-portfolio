@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+**/portfolio/.render-profile/
+02-telegram-lead-bot/data/
+*service-account*.json
+*credentials*.json
+
+# private working notes — not part of the public portfolio
+proposals/
+catalog/
+upwork-start.html
+**/CODEX_TASK.md
+**/codex_log.txt
+**/codex_report.md
+**/portfolio/upwork-entry.md
