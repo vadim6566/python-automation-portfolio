@@ -2,7 +2,12 @@
 
 A Telegram bot that collects customer requests through a short step-by-step form and delivers every lead to the business owner instantly.
 
-![Cover](portfolio/cover.png)
+<p>
+  <img src="screenshots/customer_form.png" alt="The customer fills in the form" width="49%">
+  <img src="screenshots/owner_side.png" alt="The owner gets the lead, sets a status, checks stats and exports to Excel" width="49%">
+</p>
+
+Left: what the customer sees. Right: what the owner gets. These are screenshots of my test bot in Telegram Desktop. The customer is made up, and my own Telegram name and ID are blurred.
 
 ## What it does
 
